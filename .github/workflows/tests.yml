@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: index.html is what build.py makes from src/
+        run: |
+          python3 build.py
+          git diff --exit-code --stat index.html
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node --test tests/app.test.mjs
+        env:
+          BROWSER: ${{ matrix.browser }}

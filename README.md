@@ -1,5 +1,8 @@
 # VibeScope
 
+[![tests](https://github.com/rohanbaba/vibescope/actions/workflows/tests.yml/badge.svg)](https://github.com/rohanbaba/vibescope/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Vibration and shock test data, from the shaker to the report.**
 
 VibeScope is a free viewer for environmental test data. Drop in the exports from your vibration controller or data acquisition system and you get every channel plotted, runs compared, signature sweeps checked before and after each run, and shock pulses checked against your SRS. It is one HTML file that runs in your browser. Nothing is installed and nothing is uploaded: your data stays on your computer.
@@ -114,6 +117,10 @@ Issues and pull requests are welcome: file layouts that are not read correctly (
 ## License
 
 [MIT](LICENSE). Uses [Plotly.js](https://github.com/plotly/plotly.js) (MIT), [SheetJS Community Edition](https://github.com/SheetJS/sheetjs) (Apache 2.0) and [three.js](https://github.com/mrdoob/three.js) (MIT).
+
+## Tests
+
+The tests open the tool in a real browser, in Chrome's and Safari's engines, on every push. They check Grms, SRS and resonance results against known answers, and that the example project's loose bracket is caught. To run them yourself, see the top of [`tests/app.test.mjs`](tests/app.test.mjs).
 
 ---
 
