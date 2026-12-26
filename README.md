@@ -114,3 +114,7 @@ Issues and pull requests are welcome: file layouts that are not read correctly (
 ## License
 
 [MIT](LICENSE). Uses [Plotly.js](https://github.com/plotly/plotly.js) (MIT), [SheetJS Community Edition](https://github.com/SheetJS/sheetjs) (Apache 2.0) and [three.js](https://github.com/mrdoob/three.js) (MIT).
+
+---
+
+More tools like this: [rohanbaba.github.io](https://rohanbaba.github.io/)
